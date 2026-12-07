@@ -46,12 +46,20 @@ h1 + p{color:var(--t2);font-size:13px;margin-bottom:18px}
 .note{background:var(--s2);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
  padding:12px 15px;font-size:13.5px;color:var(--t2);margin:16px 0 24px}
 footer{color:var(--t3);font-size:12px;margin-top:46px;border-top:1px solid var(--line);padding-top:14px}
+
+.tabs{display:flex;gap:6px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs .tab{padding:9px 15px;font-size:13.5px;color:var(--t2);border-bottom:2px solid transparent;
+ margin-bottom:-1px;font-weight:550}
+.tabs .tab.on{color:var(--t1);border-bottom-color:var(--acc)}
+.tabs .tab:hover{color:var(--t1);text-decoration:none}
+section[hidden]{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="bar"><span style="color:var(--t3);font-size:12.5px">KAIST ARRC · SymbAIR 기기 온보딩</span><button class="btn" id="t">◐ 테마</button></div>
-<div class="note">공개된 SymbAIR 페이지(홈·가이드·용어집·레슨·릴리스 노트)만 보고 정리한 <b>제안</b>입니다. 플랫폼 내부 명칭·수치와 다를 수 있으니 확정 전에 ARRC 쪽과 맞춰 주세요.</div>
+<div class="note">공개된 SymbAIR 페이지(홈·가이드·용어집·레슨·릴리스 노트)만 보고 정리한 <b>제안</b>입니다. 플랫폼 내부 명칭·수치와 다를 수 있으니 확정 전에 ARRC 쪽과 맞춰 주세요.</div><nav class="tabs"><a href="#t1" class="tab on" data-t="t1">등록 스펙</a><a href="#t2" class="tab" data-t="t2">기기 카탈로그 (29종)</a></nav>
+<section id="t1">
 <h1>SymbAIR 디바이스 등록 스펙</h1>
 <p>2026-12-07</p>
 <p>새 기기를 SymbAIR에 올릴 때 적어야 할 항목을 카테고리별로 정리했습니다. 항목마다 <strong>필수 / 권장 / 선택</strong>을 표시했고, 입력은 그대로 뽑히는 <strong>원시 스트림</strong>과 기기가 이미 처리해 주는 <strong>의미 입력</strong>을 나눕니다.</p>
@@ -955,8 +963,495 @@ footer{color:var(--t3);font-size:12px;margin-top:46px;border-top:1px solid var(-
 </ul>
 <hr />
 <p>이 문서는 공개된 SymbAIR 페이지만 보고 정리한 제안입니다. 표준 의미 입력 8개의 이름은 플랫폼 내부 명칭과 다를 수 있습니다.</p>
+</section>
+<section id="t2" hidden><h1>UVR Lab 기기 29종을 이 스펙으로 채우면</h1>
+<p>2015–2026년 UVR Lab 논문에서 실제 사용이 확인된 <strong>구체 기종 29개</strong>를 위 등록 스펙(A–H)에 맞춰 정리했습니다. 논문 PDF 177편을 전문 검색해 수치를 뽑았습니다.</p>
+<h2>수치의 출처 세 가지</h2>
+<table>
+<thead>
+<tr>
+<th>표기</th>
+<th>뜻</th>
+<th>신뢰도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[공식]</strong></td>
+<td>제조사·개발자 문서에서 직접 확인</td>
+<td>높음</td>
+</tr>
+<tr>
+<td><strong>[논문 연도]</strong></td>
+<td>UVR Lab 논문 본문에 적힌 실측·인용값</td>
+<td>그 실험 환경 기준</td>
+</tr>
+<tr>
+<td><em>(빈칸)</em></td>
+<td>어느 쪽에서도 확인 안 됨</td>
+<td>등록 전 실측 필요</td>
+</tr>
+</tbody>
+</table>
+<p>논문 쪽 수치가 중요한 이유는, 공식 페이지가 내려간 단종 기기(Meta 2, Myo, Daydream)의 스펙이 <strong>연구실 논문 안에만 남아 있기</strong> 때문입니다. HoloLens 2의 IMU 샘플링레이트처럼 공식 문서에 없는 값도 논문에서 나왔습니다.</p>
+<h2>바로 등록 가능한지 판정</h2>
+<p>A(최소 필수 조건)를 기준으로 29종을 나누면 이렇게 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>판정</th>
+<th>기종 수</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A 통과 가능</strong></td>
+<td>9</td>
+<td>Runner를 올릴 수 있는 Android/브라우저 계열</td>
+</tr>
+<tr>
+<td><strong>A4·A5는 되지만 A1 불가</strong></td>
+<td>12</td>
+<td>입력·출력은 있는데 임의 앱 설치가 막혔거나 PC 테더링 전용</td>
+</tr>
+<tr>
+<td><strong>주변기기로만 가능</strong></td>
+<td>8</td>
+<td>자체 Runner가 불가능. 메인 기기에 BLE로 붙여 F-2로 등록</td>
+</tr>
+</tbody>
+</table>
+<p>세 번째 줄이 중요합니다. Myo armband, Empatica E4, TactGlove 같은 <strong>연구용 센서는 기기가 아니라 주변기기</strong>로 등록해야 합니다.</p>
+<h2>1. AR·스마트 글래스 — <code>form_factor: glasses</code></h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>논문</th>
+<th>C-1 화면·FOV</th>
+<th>D 원시 스트림</th>
+<th>E 의미 입력</th>
+<th>G 연산</th>
+<th>A 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft HoloLens 2</strong></td>
+<td>17</td>
+<td>시스루 도파관, 2K 3:2 광엔진/눈 <strong>[공식]</strong> · 대각 FOV <strong>52° [논문 2022]</strong></td>
+<td>가시광 카메라 4, IR 아이트래킹 2, 1MP ToF, 8MP 스틸 <strong>[공식]</strong> · IMU ACC 10Hz / GYRO 20Hz / MAG 5Hz, 얼굴감지 ~30Hz <strong>[논문 2023·2025]</strong></td>
+<td>air-tap, EyeGaze(시선+커밋) <strong>[논문 2022]</strong></td>
+<td>Snapdragon 850 + 2세대 HPU, 4GB/64GB, 566 g, 2–3h <strong>[공식]</strong></td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft HoloLens (1세대)</strong></td>
+<td>31</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>통과(단종)</td>
+</tr>
+<tr>
+<td><strong>Magic Leap 2</strong></td>
+<td>7</td>
+<td>1440 × 1760/눈 · 45°H × 55°V (70°D) <strong>[공식]</strong></td>
+<td></td>
+<td>컨트롤러 IR LED + IMU SLAM <strong>[공식]</strong></td>
+<td>x86_64 4코어, Navi 2 GPU, NVMe 128–256GB <strong>[공식]</strong></td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>Meta 2 (Meta Co.)</strong></td>
+<td>4</td>
+<td>광학 시스루(OST) · <strong>90° FOV</strong> · <strong>2550 × 1440 @ 60fps</strong> · 주사율 60Hz <strong>[논문 2019·2020]</strong></td>
+<td>SLAM 비주얼 트래킹 <strong>[논문 2019]</strong></td>
+<td></td>
+<td><strong>PC 테더링 필수</strong> (i7-7700K / GTX 1070급) <strong>[논문 2019]</strong></td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>Google Glass (Explorer)</strong></td>
+<td>4</td>
+<td></td>
+<td>IMU(머리 움직임) <strong>[논문 2019]</strong></td>
+<td></td>
+<td></td>
+<td>통과(단종)</td>
+</tr>
+<tr>
+<td><strong>Epson Moverio BT-45C</strong></td>
+<td>2</td>
+<td>양안 시스루 <strong>Full HD</strong> <strong>[논문 2024]</strong></td>
+<td></td>
+<td></td>
+<td><strong>Android 연결 지원</strong> <strong>[논문 2024]</strong></td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>North Focals</strong></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>단종</td>
+</tr>
+<tr>
+<td><strong>Meta Project Aria</strong></td>
+<td>1</td>
+<td>디스플레이 없음 (기록 전용)</td>
+<td>Gen1: SLAM 2 + RGB 1 + ET 2, IMU·기압·지자, GNSS · Gen2: SLAM 4 + PPG + 접촉마이크 <strong>[공식]</strong></td>
+<td></td>
+<td>배터리 Gen1 1–2h / Gen2 6–8h <strong>[공식]</strong></td>
+<td>A5 불가</td>
+</tr>
+</tbody>
+</table>
+<p><strong>HoloLens 2가 등록 카드를 가장 잘 채웁니다.</strong> 공식 문서는 무게·프로세서·센서 구성을 주고, 논문은 실제 쓸 때 중요한 FOV 52°와 IMU 샘플링레이트를 줍니다. 공식 페이지에는 둘 다 없습니다.</p>
+<p><strong>Meta 2는 A1에서 떨어집니다.</strong> 스펙은 논문 덕에 가장 상세히 남아 있지만 PC에 물려 있어야 돌아가므로, 기기 안에서 Runner가 도는 구조가 아닙니다.</p>
+<p><strong>Project Aria는 화면이 없어 A5에서 걸립니다.</strong> 소리도 햅틱도 없으므로 사실상 센서 전용 주변기기로 등록하는 게 맞습니다.</p>
+<h2>2. VR HMD — <code>form_factor: headset</code></h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>논문</th>
+<th>C-1 화면·FOV</th>
+<th>C-2 3D</th>
+<th>D·E 입력</th>
+<th>A 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Meta/Oculus Quest 계열</strong></td>
+<td>24</td>
+<td></td>
+<td>6DoF, 방 스캔</td>
+<td>손 추적, <code>select</code> = 핀치</td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>Meta Quest 3</strong></td>
+<td>15</td>
+<td></td>
+<td>6DoF, 컬러 패스스루</td>
+<td>Meta Interaction SDK <strong>[논문 2025]</strong></td>
+<td><strong>통과</strong> · 현재 유일하게 3D 공간 지원</td>
+</tr>
+<tr>
+<td><strong>Meta Quest Pro</strong></td>
+<td>2</td>
+<td></td>
+<td>6DoF</td>
+<td>얼굴 추적: <strong>OVR 블렌드셰이프 → ARKit 매핑(비표준)</strong> <strong>[논문 2026]</strong></td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>Meta/Oculus Quest 2</strong></td>
+<td>2</td>
+<td></td>
+<td>6DoF</td>
+<td></td>
+<td><strong>통과</strong></td>
+</tr>
+<tr>
+<td><strong>Oculus Rift (DK)</strong></td>
+<td>7</td>
+<td></td>
+<td>외부 트래킹</td>
+<td>깊이 카메라 <strong>별도 부착</strong> (Creative Interactive Gesture Camera) <strong>[논문 2015]</strong></td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>HTC Vive</strong></td>
+<td>7</td>
+<td><strong>1080 × 1200/눈 · 90Hz</strong> <strong>[논문 2023]</strong></td>
+<td>SteamVR 베이스</td>
+<td>컨트롤러 6DoF</td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>HTC Vive Pro</strong></td>
+<td>3</td>
+<td></td>
+<td>SteamVR 베이스</td>
+<td></td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>HTC Vive Pro Eye</strong></td>
+<td>2</td>
+<td></td>
+<td>SteamVR 베이스</td>
+<td>내장 아이트래킹</td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>Varjo XR-3</strong></td>
+<td>3</td>
+<td>대각 <strong>115°</strong> <strong>[논문 2024]</strong></td>
+<td>인사이드아웃 + SteamVR</td>
+<td><strong>200Hz 아이트래킹</strong> <strong>[논문 2024]</strong></td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><em>(참고) Varjo XR-4</em></td>
+<td>—</td>
+<td>3840 × 3744/눈 · 120° × 105° · 51 PPD <strong>[공식]</strong></td>
+<td>LiDAR + 20MP 패스스루 × 2 <strong>[공식]</strong></td>
+<td>200Hz 시선 <strong>[공식]</strong></td>
+<td>A1 불가</td>
+</tr>
+<tr>
+<td><strong>Valve Index</strong></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td><strong>컨트롤러만 사용</strong> (Varjo HMD와 조합) <strong>[논문 2024]</strong></td>
+<td>F-1로 등록</td>
+</tr>
+<tr>
+<td><strong>Apple Vision Pro</strong></td>
+<td>2</td>
+<td>마이크로OLED <strong>2,300만 픽셀</strong> · 90/96/100/120Hz <strong>[공식]</strong></td>
+<td>6DoF</td>
+<td>외부 카메라 6, 아이트래킹 카메라 4, TrueDepth <strong>[공식]</strong></td>
+<td>A1 불가 (visionOS)</td>
+</tr>
+<tr>
+<td><strong>Google Daydream View</strong></td>
+<td>2</td>
+<td>스마트폰 삽입형</td>
+<td>3DoF</td>
+<td><strong>약 450 g</strong> · Asus Zenfone AR 결합 <strong>[논문 2022]</strong></td>
+<td><code>phone_hmd</code>로 등록</td>
+</tr>
+</tbody>
+</table>
+<p><strong>VR HMD 12종 중 Quest 계열 4종만 A를 통과합니다.</strong> 나머지는 PC에 물려 있거나 폐쇄 OS입니다. SymbAIR가 Quest 3만 3D 공간을 지원하는 게 우연이 아니라, 독립 실행이 되는 VR 기기가 사실상 그것뿐이라는 뜻입니다.</p>
+<p><strong>Valve Index는 기기가 아니라 컨트롤러로 쓰였습니다.</strong> 해당 논문은 Varjo XR-3을 HMD로 쓰면서 Index 컨트롤러만 가져다 썼습니다.</p>
+<h2>3. 손목·손가락 — 대부분 <code>주변기기(F-2)</code></h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>논문</th>
+<th>D 원시 스트림</th>
+<th>연결</th>
+<th>등록 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LG Watch Urbane W150</strong></td>
+<td>2</td>
+<td><strong>자이로 100Hz</strong> <strong>[논문 2020]</strong> · IMU 50Hz <strong>[논문 2019]</strong></td>
+<td>Android Wear</td>
+<td>주변기기 또는 별도 기기</td>
+</tr>
+<tr>
+<td><strong>Samsung Gear Live / Galaxy Watch</strong></td>
+<td>5</td>
+<td>IMU <strong>[논문 2018]</strong></td>
+<td>Android Wear</td>
+<td>주변기기</td>
+</tr>
+<tr>
+<td><strong>Sony SmartWatch 3 SWR50</strong></td>
+<td>1</td>
+<td><strong>자이로(회전속도)</strong> — 손 움직임 <strong>[논문 2019]</strong></td>
+<td>Android Wear</td>
+<td>주변기기</td>
+</tr>
+<tr>
+<td><strong>자체 제작 IMU 링</strong></td>
+<td>2</td>
+<td><strong>Bosch BNO055 6축, 50Hz</strong> · FSR 버튼 · 무게 <strong>18 g</strong>, 배터리 105 mAh <strong>[논문 2019]</strong></td>
+<td>Arduino + ESP8266 Wi-Fi · 케이블 없음</td>
+<td><strong>별도 기기 가능</strong></td>
+</tr>
+<tr>
+<td><strong>IMU 모듈 (MPU-6050)</strong></td>
+<td>2</td>
+<td>6축 IMU · 로드셀 YZC-131(0–20 kg, 50 g 정밀도) + HX711 <strong>80Hz</strong> <strong>[논문 2021]</strong></td>
+<td>Arduino Uno</td>
+<td>주변기기</td>
+</tr>
+</tbody>
+</table>
+<p>자체 제작 IMU 링은 흥미로운 경우입니다. <strong>ESP8266으로 Wi-Fi가 붙어 있어 게이트웨이에 직접 연결할 수 있습니다</strong>(A2 충족). 화면은 없지만 A5의 '화면 없음 모드'로 등록 가능하고, A3(8자리 코드 표시)만 동반 앱으로 해결하면 됩니다.</p>
+<h2>4. 팔·몸통·손 — 전부 <code>주변기기(F-2)</code></h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>논문</th>
+<th>측정·작동</th>
+<th>수치</th>
+<th>등록 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thalmic Myo armband</strong></td>
+<td>2</td>
+<td>sEMG 배열</td>
+<td><strong>건식 전극 8개 · 8채널 · 200Hz · 값 범위 −128~127</strong> <strong>[논문 2023]</strong></td>
+<td>주변기기 (회사 폐업)</td>
+</tr>
+<tr>
+<td><strong>bHaptics TactGlove DK2</strong></td>
+<td>3</td>
+<td>진동 출력</td>
+<td><strong>LRA · 공진 170Hz · 100% 세기에서 약 1G 피크</strong> · 강도 0–100 단계 <strong>[논문 2025·2026]</strong></td>
+<td>주변기기 · <strong>출력 전용</strong></td>
+</tr>
+<tr>
+<td><strong>bHaptics TactSuit</strong></td>
+<td>3</td>
+<td>진동 출력</td>
+<td>ERM 32개(앞 16·뒤 16) · 1.87 kg · 13.5h <strong>[공식, Pro 기준]</strong></td>
+<td>주변기기 · 출력 전용</td>
+</tr>
+<tr>
+<td><strong>Empatica E4</strong></td>
+<td>2</td>
+<td>PPG·EDA·온도·가속</td>
+<td><strong>ACC 32Hz · EDA 4Hz · BVP 64Hz · HR 1Hz</strong> <strong>[논문 2025]</strong> · 40 g, 36h <strong>[공식]</strong></td>
+<td>주변기기 (단종)</td>
+</tr>
+</tbody>
+</table>
+<p>이 네 개는 <strong>F-2의 <code>ble_central</code>이 진짜 걸림돌이 되는 사례</strong>입니다. 논문들을 보면 실제로 <strong>모두 PC를 거쳐</strong> 붙였습니다 — Myo는 Windows 노트북, JINS MEME은 MacBook의 Python 스크립트, E4는 Windows 데스크톱. SymbAIR에서는 G의 <code>local_pc_required</code>를 <code>true</code>로 두는 것이 정확합니다.</p>
+<p>TactGlove와 TactSuit은 <strong>입력이 아니라 출력</strong>입니다. C-3의 <code>haptic</code>에 들어가고, D·E에는 줄이 없습니다.</p>
+<h2>5. 안구·얼굴 — 주변기기 겸 단독 센서</h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>논문</th>
+<th>측정</th>
+<th>수치</th>
+<th>등록 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JINS MEME (ES)</strong></td>
+<td>7</td>
+<td>3점 EOG + 6축 IMU</td>
+<td><strong>12bit EOG · USB연결 시 30 sps</strong> <strong>[논문 2016]</strong> · BLE 20Hz, 약 32 g <strong>[공식]</strong></td>
+<td>주변기기</td>
+</tr>
+<tr>
+<td><strong>JINS MEME (ES-R, Academic)</strong></td>
+<td>—</td>
+<td>동일</td>
+<td><strong>원신호 EOG + 6축, 50/100Hz</strong> <strong>[공식]</strong></td>
+<td>주변기기 · <strong>연구용은 이쪽</strong></td>
+</tr>
+<tr>
+<td><strong>EOG 센서 (HMD 이식)</strong></td>
+<td>1</td>
+<td>EOG</td>
+<td>JINS MEME 센서를 Daydream View에 <strong>떼어 붙임</strong>, 수직 위치 조절 <strong>[논문 2022]</strong></td>
+<td>커스텀 주변기기</td>
+</tr>
+</tbody>
+</table>
+<p><strong>JINS MEME은 <code>device_id</code>를 둘로 나눠야 합니다.</strong> ES(표준)는 가공된 값만 20Hz로 주므로 <strong>의미 입력(E)</strong> 역할이고, ES-R(Academic)은 원신호를 50/100Hz로 주므로 <strong>원시 스트림(D)</strong> 역할입니다. 2016년 논문은 USB로 30 sps를 받았고 공식 문서는 BLE 20Hz라고 적혀 있습니다 — 연결 방식에 따라 샘플레이트가 달라지므로 D의 <code>접근 방식</code> 칸을 비우면 안 됩니다.</p>
+<h2>등록 우선순위</h2>
+<p>29종을 다 올릴 필요는 없습니다. 이미 SymbAIR가 미는 Quest 3·Rokid·웹 기기 외에, <strong>지금 추가하면 바로 쓰일 것</strong>은 세 개입니다.</p>
+<table>
+<thead>
+<tr>
+<th>순위</th>
+<th>기기</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Microsoft HoloLens 2</strong></td>
+<td>논문 17편으로 두 번째로 많고, 등록 카드가 거의 다 채워집니다. Android 기반이 아니라 Runner 포팅은 별도 검토 필요</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>JINS MEME ES-R</strong></td>
+<td>연구용 원신호를 100Hz로 주는 몇 개 드물어집니다. Rokid 글래스에 BLE로 붙이면 시선 입력을 바로 씁니다</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>자체 제작 IMU 링</strong></td>
+<td>Wi-Fi 내장이라 독립 등록이 가능한 유일한 연구용 웨어러블. 손가락 입력은 현재 SymbAIR에 없는 가지입니다</td>
+</tr>
+</tbody>
+</table>
+<h2>비워둔 칸 — 등록 전 실측이 필요한 것</h2>
+<p>아래는 공식 문서에도 논문에도 없어 <strong>직접 잴 수밖에 없는</strong> 항목입니다. 대부분 기기를 손에 들고 10분이면 나옵니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>어느 기기가 비어 있나</th>
+<th>재는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>screen_px</code> · <code>safe_area_px</code></td>
+<td>Quest 계열 전부, HoloLens 1</td>
+<td>빈 앱에 전체 화면 사각형을 그리고 사진 캡처</td>
+</tr>
+<tr>
+<td><code>uplink_mbps</code> · <code>rtt_ms</code></td>
+<td>29종 전부</td>
+<td>교내망에서 iperf 한 번</td>
+</tr>
+<tr>
+<td><code>power_profile</code></td>
+<td>29종 전부</td>
+<td>카메라 상시 전송 상태로 방치, 끊기는 시간 기록</td>
+</tr>
+<tr>
+<td><code>onboard_budget</code></td>
+<td>29종 전부</td>
+<td>Runner 포팅 뒤 노드 개수를 늘려가며 프로파일링</td>
+</tr>
+<tr>
+<td><code>fallback_input</code></td>
+<td>컨트롤러 쓰는 기기 전부</td>
+<td>설계 판단 — 측정이 아니라 정해야 할 값</td>
+</tr>
+<tr>
+<td><code>audio_gesture_gate</code></td>
+<td>글래스 전부</td>
+<td>앱에서 소리 한 번 틀어보면 끝</td>
+</tr>
+</tbody>
+</table>
+<h2>정리하면</h2>
+<p>논문 177편을 뒤진 결과, <strong>29종 중 13종은 실제 수치가 나왔고 16종은 이름만 나왔습니다.</strong> 수치가 나온 쪽은 공식 페이지가 없어진 단종 기기가 많았고(Meta 2, Myo, Daydream, LG Urbane), 이건 <strong>논문이 유일한 1차 출처</strong>라는 뜻입니다.</p>
+<p>등록 스펙 관점에서 가장 큰 발견은 <strong>연구용 웨어러블은 거의 전부 기기가 아니라 주변기기</strong>라는 점입니다. Myo, E4, TactGlove, JINS MEME 네 개 모두 논문에서 PC를 거쳐 붙었습니다. SymbAIR에서 같은 일을 하려면 <code>local_pc_required</code>가 동작해야 하고, 그러면 그 PC가 꺼지는 순간 앱이 멈춥니다. 현장 실험에서는 이게 가장 흔한 고장 원인일 겁니다.</p>
+<p>출처: <a href="https://taejunson.github.io/uvr-wearable-58422b6d00/">UVR Lab 웨어러블 장비 조사</a> · 원문 PDF 177편 전문 검색 · 제조사 공식 문서</p></section>
 <footer>SymbAIR 디바이스 등록 스펙 · 2026-12-07</footer>
 </div>
 <script>document.getElementById('t').onclick=function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark');};</script>
+
+<script>
+(function(){var ts=document.querySelectorAll('.tab');
+function go(id){ts.forEach(function(a){a.classList.toggle('on',a.dataset.t===id);});
+document.getElementById('t1').hidden=(id!=='t1');
+document.getElementById('t2').hidden=(id!=='t2');
+if(history.replaceState)history.replaceState(null,'','#'+id);window.scrollTo(0,0);}
+ts.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.t);});});
+if(location.hash==='#t2')go('t2');})();
+</script>
 </body>
 </html>
