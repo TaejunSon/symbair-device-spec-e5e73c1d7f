@@ -53,6 +53,22 @@ footer{color:var(--t3);font-size:12px;margin-top:46px;border-top:1px solid var(-
 .tabs .tab.on{color:var(--t1);border-bottom-color:var(--acc)}
 .tabs .tab:hover{color:var(--t1);text-decoration:none}
 section[hidden]{display:none}
+
+details.judge{background:var(--s1);border:1px solid var(--line);border-radius:10px;
+ padding:12px 15px;margin:0 0 10px}
+details.judge > summary{cursor:pointer;font-size:14.5px;list-style:none;
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.judge > summary::-webkit-details-marker{display:none}
+details.judge .ar{width:0;height:0;border-left:6px solid var(--t3);
+ border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;
+ transition:transform .12s;flex:none}
+details.judge[open] .ar{transform:rotate(90deg)}
+details.judge > summary:hover b{color:var(--acc)}
+details.judge .sub{color:var(--t2);font-size:13px;font-weight:400}
+details.judge .cnt{margin-left:auto;color:var(--t2);font-size:12.5px;
+ background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:1px 10px;flex:none}
+details.judge .jb{margin-top:12px}
+details.judge .jb > p:last-child{margin-bottom:2px;color:var(--t2);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -996,33 +1012,180 @@ section[hidden]{display:none}
 <p>논문 쪽 수치가 중요한 이유는, 공식 페이지가 내려간 단종 기기(Meta 2, Myo, Daydream)의 스펙이 <strong>연구실 논문 안에만 남아 있기</strong> 때문입니다. HoloLens 2의 IMU 샘플링레이트처럼 공식 문서에 없는 값도 논문에서 나왔습니다.</p>
 <h2>바로 등록 가능한지 판정</h2>
 <p>A(최소 필수 조건)를 기준으로 29종을 나누면 이렇게 됩니다.</p>
-<table>
+<details class="judge" open><summary><span class="ar"></span><b>A 통과</b><span class="sub">자체 Runner가 돌 수 있는 기기</span><span class="cnt">13종</span></summary><div class="jb"><table>
 <thead>
 <tr>
-<th>판정</th>
-<th>기종 수</th>
-<th>뜻</th>
+<th>기기</th>
+<th>플랫폼</th>
+<th>비고</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>A 통과 가능</strong></td>
-<td>9</td>
-<td>Runner를 올릴 수 있는 Android/브라우저 계열</td>
+<td>Meta Quest 3</td>
+<td>Horizon OS (Android)</td>
+<td>이미 SymbAIR 지원 · 유일한 3D 공간</td>
 </tr>
 <tr>
-<td><strong>A4·A5는 되지만 A1 불가</strong></td>
-<td>12</td>
-<td>입력·출력은 있는데 임의 앱 설치가 막혔거나 PC 테더링 전용</td>
+<td>Meta Quest Pro</td>
+<td>Horizon OS</td>
+<td>얼굴 추적 추가</td>
 </tr>
 <tr>
-<td><strong>주변기기로만 가능</strong></td>
-<td>8</td>
-<td>자체 Runner가 불가능. 메인 기기에 BLE로 붙여 F-2로 등록</td>
+<td>Meta/Oculus Quest 2</td>
+<td>Horizon OS</td>
+<td></td>
+</tr>
+<tr>
+<td>Meta/Oculus Quest 계열</td>
+<td>Horizon OS</td>
+<td>논문 24편으로 최다</td>
+</tr>
+<tr>
+<td>Magic Leap 2</td>
+<td>Android 계열</td>
+<td>x86_64, 사이드로드 가능</td>
+</tr>
+<tr>
+<td>Epson Moverio BT-45C</td>
+<td>Android</td>
+<td>Android 연결 명시 <strong>[논문 2024]</strong></td>
+</tr>
+<tr>
+<td>Google Glass (Explorer)</td>
+<td>Android</td>
+<td>단종</td>
+</tr>
+<tr>
+<td>Microsoft HoloLens 2</td>
+<td>Windows Holographic</td>
+<td>사이드로드 가능하나 <strong>Runner UWP 포팅 필요</strong></td>
+</tr>
+<tr>
+<td>Microsoft HoloLens (1세대)</td>
+<td>Windows Holographic</td>
+<td>동일 · 단종</td>
+</tr>
+<tr>
+<td>Samsung Gear Live / Galaxy Watch</td>
+<td>Wear OS</td>
+<td>화면·마이크·터치 있음</td>
+</tr>
+<tr>
+<td>LG Watch Urbane W150</td>
+<td>Android Wear</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>Sony SmartWatch 3 SWR50</td>
+<td>Android Wear</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>Google Daydream View</td>
+<td>삽입한 Android 폰이 실행</td>
+<td><code>form_factor: phone_hmd</code></td>
 </tr>
 </tbody>
 </table>
-<p>세 번째 줄이 중요합니다. Myo armband, Empatica E4, TactGlove 같은 <strong>연구용 센서는 기기가 아니라 주변기기</strong>로 등록해야 합니다.</p>
+<p>스마트워치 3종은 <strong>플랫폼상 A를 통과하지만 논문에서는 센서로만 썼습니다.</strong> 어느 쪽으로 등록할지는 용도가 정합니다 — 손목에 화면을 쓸 거면 기기, IMU만 뽑을 거면 주변기기입니다.</p></div></details>
+<details class="judge"><summary><span class="ar"></span><b>A1 불가</b><span class="sub">PC 테더링 또는 폐쇄 OS</span><span class="cnt">8종</span></summary><div class="jb"><table>
+<thead>
+<tr>
+<th>기기</th>
+<th>막히는 지점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta 2 (Meta Co.)</td>
+<td>i7-7700K / GTX 1070급 PC에 물려야 동작 <strong>[논문 2019]</strong></td>
+</tr>
+<tr>
+<td>Oculus Rift (DK)</td>
+<td>PC 테더링 · 깊이 카메라 별도 부착 <strong>[논문 2015]</strong></td>
+</tr>
+<tr>
+<td>HTC Vive</td>
+<td>PC + SteamVR 베이스 스테이션</td>
+</tr>
+<tr>
+<td>HTC Vive Pro</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>HTC Vive Pro Eye</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>Varjo XR-3</td>
+<td>동일 · 고사양 PC 필수</td>
+</tr>
+<tr>
+<td>Apple Vision Pro</td>
+<td>visionOS · 임의 사이드로드 불가</td>
+</tr>
+<tr>
+<td>North Focals</td>
+<td>전용 폐쇄 플랫폼 · 단종</td>
+</tr>
+</tbody>
+</table>
+<p>이 8종은 화면도 입력도 있어 A4·A5는 만족합니다. <strong>기기 안에서 Runner가 돌 수 없는 것만이 문제</strong>입니다. PC까지 묶어 한 기기로 보는 <code>form_factor</code>를 새로 만들면 등록은 가능합니다.</p></div></details>
+<details class="judge"><summary><span class="ar"></span><b>주변기기로만 가능</b><span class="sub">센서·출력 전용</span><span class="cnt">8종</span></summary><div class="jb"><table>
+<thead>
+<tr>
+<th>기기</th>
+<th>이유</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta Project Aria</td>
+<td>화면이 없어 <strong>A5 불가</strong></td>
+<td>입력 (SLAM·ET·IMU·PPG)</td>
+</tr>
+<tr>
+<td>Valve Index</td>
+<td>논문에서 <strong>컨트롤러로만</strong> 사용 <strong>[논문 2024]</strong></td>
+<td>입력 (F-1)</td>
+</tr>
+<tr>
+<td>Thalmic Myo armband</td>
+<td>앱 실행 불가 · 회사 폐업</td>
+<td>입력 (sEMG 8ch 200Hz)</td>
+</tr>
+<tr>
+<td>Empatica E4</td>
+<td>앱 실행 불가 · 단종</td>
+<td>입력 (EDA·BVP·ACC·온도)</td>
+</tr>
+<tr>
+<td>JINS MEME (ES / ES-R)</td>
+<td>앱 실행 불가</td>
+<td>입력 (EOG + 6축)</td>
+</tr>
+<tr>
+<td>IMU 모듈 (MPU-6050 등)</td>
+<td>마이크로컨트롤러 보드</td>
+<td>입력 (IMU·로드셀)</td>
+</tr>
+<tr>
+<td>bHaptics TactGlove DK2</td>
+<td>센서 없음</td>
+<td><strong>출력 전용</strong> (LRA 170Hz)</td>
+</tr>
+<tr>
+<td>bHaptics TactSuit</td>
+<td>센서 없음</td>
+<td><strong>출력 전용</strong> (ERM 32개)</td>
+</tr>
+</tbody>
+</table>
+<p>앞 두 개는 원래 기기로 볼 만한 것인데 각각 <strong>화면이 없어서</strong>, <strong>컨트롤러로만 썼어서</strong> 여기로 왔습니다. 나머지 6개가 앞 탭 F-2에서 말한 연구용 주변기기입니다.</p></div></details>
+<p>세 번째 묶음이 중요합니다. Myo armband, Empatica E4, TactGlove 같은 <strong>연구용 센서는 기기가 아니라 주변기기</strong>로 등록해야 합니다.</p>
+
 <h2>1. AR·스마트 글래스 — <code>form_factor: glasses</code></h2>
 <table>
 <thead>
