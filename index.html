@@ -74,7 +74,7 @@ details.judge .jb > p:last-child{margin-bottom:2px;color:var(--t2);font-size:13.
 <body>
 <div class="wrap">
 <div class="bar"><span style="color:var(--t3);font-size:12.5px">KAIST ARRC · SymbAIR 기기 온보딩</span><button class="btn" id="t">◐ 테마</button></div>
-<div class="note">공개된 SymbAIR 페이지(홈·가이드·용어집·레슨·릴리스 노트)만 보고 정리한 <b>제안</b>입니다. 플랫폼 내부 명칭·수치와 다를 수 있으니 확정 전에 ARRC 쪽과 맞춰 주세요.</div><nav class="tabs"><a href="#t1" class="tab on" data-t="t1">등록 스펙</a><a href="#t2" class="tab" data-t="t2">기기 카탈로그 (29종)</a></nav>
+<div class="note">공개된 SymbAIR 페이지(홈·가이드·용어집·레슨·릴리스 노트)만 보고 정리한 <b>제안</b>입니다. 플랫폼 내부 명칭·수치와 다를 수 있으니 확정 전에 ARRC 쪽과 맞춰 주세요.</div><nav class="tabs"><a href="#t1" class="tab on" data-t="t1">등록 스펙</a><a href="#t2" class="tab" data-t="t2">기기 카탈로그 (29종)</a><a href="#t3" class="tab" data-t="t3">신규 기기 검토 (3종)</a></nav>
 <section id="t1">
 <h1>SymbAIR 디바이스 등록 스펙</h1>
 <p>2026-12-07</p>
@@ -1603,6 +1603,422 @@ details.judge .jb > p:last-child{margin-bottom:2px;color:var(--t2);font-size:13.
 <p>논문 177편을 뒤진 결과, <strong>29종 중 13종은 실제 수치가 나왔고 16종은 이름만 나왔습니다.</strong> 수치가 나온 쪽은 공식 페이지가 없어진 단종 기기가 많았고(Meta 2, Myo, Daydream, LG Urbane), 이건 <strong>논문이 유일한 1차 출처</strong>라는 뜻입니다.</p>
 <p>등록 스펙 관점에서 가장 큰 발견은 <strong>연구용 웨어러블은 거의 전부 기기가 아니라 주변기기</strong>라는 점입니다. Myo, E4, TactGlove, JINS MEME 네 개 모두 논문에서 PC를 거쳐 붙었습니다. SymbAIR에서 같은 일을 하려면 <code>local_pc_required</code>가 동작해야 하고, 그러면 그 PC가 꺼지는 순간 앱이 멈춥니다. 현장 실험에서는 이게 가장 흔한 고장 원인일 겁니다.</p>
 <p>출처: <a href="https://taejunson.github.io/uvr-wearable-58422b6d00/">UVR Lab 웨어러블 장비 조사</a> · 원문 PDF 177편 전문 검색 · 제조사 공식 문서</p></section>
+<section id="t3" hidden><h1>신규 기기 3종 검토</h1>
+<p>Meta Ray-Ban, Google Pixel Watch 3, XREAL AURA를 앞의 등록 스펙(A–H)으로 검토했습니다. 수치는 <strong>제조사 공식 문서</strong>와 <strong>UVR Lab 논문</strong>에서만 가져왔습니다.</p>
+<h2>한 줄 결론</h2>
+<table>
+<thead>
+<tr>
+<th>기기</th>
+<th>판정</th>
+<th>핵심 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Pixel Watch 3</strong></td>
+<td>✅ <strong>바로 등록 가능</strong></td>
+<td>Wear OS · 앱 설치 자유 · 이미 UVR 논문 3편에서 사용 중</td>
+</tr>
+<tr>
+<td><strong>XREAL AURA</strong></td>
+<td>⚠️ <strong>가능하나 새 form_factor 필요</strong></td>
+<td>퍽이 Android XR을 돌림 · 안경+퍽 2체 구조</td>
+</tr>
+<tr>
+<td><strong>Meta Ray-Ban</strong></td>
+<td>⚠️ <strong>웹 앱 경로로만 · 제약 많음</strong></td>
+<td>네이티브 앱 설치 불가 · Bluetooth 경유 · 600×600 전체 재전송</td>
+</tr>
+</tbody>
+</table>
+<h2>1. Google Pixel Watch 3 — 바로 등록 가능</h2>
+<p>세 기기 중 유일하게 조건 없이 통과합니다. 그리고 이미 UVR Lab이 쓰고 있습니다.</p>
+<h3>이미 논문에 나와 있습니다</h3>
+<table>
+<thead>
+<tr>
+<th>논문</th>
+<th>어떻게 썼나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 · Event-Based Referred Vibrotactile Feedback</td>
+<td><strong>LRA 햅틱 액추에이터</strong>로 진동 피드백 생성</td>
+</tr>
+<tr>
+<td>2025 · 실시간 총체적 자기인식 프레임워크</td>
+<td><strong>Android Health Services API</strong>로 생체신호 수집 (ACC, HR)</td>
+</tr>
+<tr>
+<td>2024 · GestureMark</td>
+<td>1.2인치 <strong>384 × 384</strong> 화면 (세대 미명시)</td>
+</tr>
+</tbody>
+</table>
+<p>세 번째 줄의 화면 수치는 논문이 세대를 밝히지 않아 Pixel Watch 3의 값이라고 단정할 수 없습니다.</p>
+<h3>A 판정</h3>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>판정</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 플랫폼</td>
+<td>통과</td>
+<td>Wear OS · Play에서 앱 설치 가능</td>
+</tr>
+<tr>
+<td>A2 상시 연결</td>
+<td>통과</td>
+<td>Wi-Fi 내장 (LTE는 모델별)</td>
+</tr>
+<tr>
+<td>A3 코드 표시</td>
+<td>통과</td>
+<td>화면 있음</td>
+</tr>
+<tr>
+<td>A4 입력 1종</td>
+<td>통과</td>
+<td>터치, 마이크, 크라운, 센서</td>
+</tr>
+<tr>
+<td>A5 표시 면</td>
+<td>통과</td>
+<td>원형 AMOLED</td>
+</tr>
+</tbody>
+</table>
+<h3>등록 카드에 채울 수 있는 것</h3>
+<table>
+<thead>
+<tr>
+<th>스펙 칸</th>
+<th>값</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form_factor</code></td>
+<td><code>watch</code> — <strong>새로 만들어야 함</strong> (현재 glasses/headset/phone/browser_tab만 있음)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C-3</strong> <code>haptic</code></td>
+<td><strong>LRA 액추에이터</strong></td>
+<td><strong>[논문 2026]</strong></td>
+</tr>
+<tr>
+<td><strong>D</strong> 생체</td>
+<td><code>HEART_RATE_BPM</code> 등 Health Services DataType</td>
+<td><a href="https://developer.android.com/reference/androidx/health/services/client/data/DataType">공식</a></td>
+</tr>
+<tr>
+<td><strong>D</strong> 가속도</td>
+<td>Health Services에 <strong>가속도계 DataType이 없음</strong> → 표준 Android SensorManager로 따로 접근</td>
+<td><a href="https://developer.android.com/reference/androidx/health/services/client/data/DataType">공식</a></td>
+</tr>
+<tr>
+<td><strong>D</strong> 샘플링</td>
+<td>워크아웃 중 <code>ExerciseUpdate</code>가 <strong>초당 1회</strong> 수준 · <code>BatchingMode.HEART_RATE_5_SECONDS</code>로 조정 · <strong>Hz 값 명시 없음</strong></td>
+<td><a href="https://developer.android.com/training/wearables/health-services/active">공식</a></td>
+</tr>
+<tr>
+<td><strong>G</strong> <code>power_profile</code></td>
+<td><code>MeasureClient</code>는 센서 샘플링 레이트를 올려 전력 소모가 늘어난다고만 적혀 있음</td>
+<td><a href="https://developer.android.com/health-and-fitness/guides/health-services">공식</a></td>
+</tr>
+</tbody>
+</table>
+<p>화면 해상도·칩셋·배터리·전체 센서 목록은 <strong>Google 스토어 페이지가 JavaScript 앱이라 읽히지 않습니다.</strong> 등록 전에 기기에서 직접 확인해야 합니다.</p>
+<h3>왜 우선순위가 높은가</h3>
+<p><strong>SymbAIR에 현재 햅틱 출력을 할 수 있는 기기가 하나도 없습니다.</strong> Quest·Rokid·웹 기기 모두 <code>C-3</code>의 <code>haptic</code>이 비어 있습니다. Pixel Watch 3을 올리면 <strong>손목 진동이라는 출력 채널이 처음 생깁니다.</strong> 2026년 논문이 정확히 그걸 했습니다.</p>
+<p>더해서 지원 데이터 타입은 기기마다 다르므로 런타임에 <code>ExerciseTypeCapabilities.supportedDataTypes</code>로 확인하라고 공식 문서가 명시합니다 — 앞 탭 D의 <code>가용</code> 칸을 <code>조건부</code>로 적어야 할 사례입니다.</p>
+<h2>2. XREAL AURA — 가능하나 구조가 다릅니다</h2>
+<p><strong>안경 + 컴퓨팅 퍽, 두 몸체입니다.</strong> 앱은 퍽에서 돌고 안경은 디스플레이와 센서를 맡습니다.</p>
+<h3>하드웨어 (전부 공식)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>안경 (95 g)</th>
+<th>퍽 (265 g)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>칩</td>
+<td>XREAL X1S 공간 코프로세서</td>
+<td>Snapdragon Reality Elite · 48 TOPS</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>—</td>
+<td><strong>Android XR</strong></td>
+</tr>
+<tr>
+<td>메모리</td>
+<td>—</td>
+<td>16GB/512GB 또는 12GB/256GB (UFS 4.0)</td>
+</tr>
+<tr>
+<td>디스플레이</td>
+<td>Sony 마이크로 OLED <strong>1920 × 1200/눈</strong> · <strong>70° FOV</strong> · 32 PPD · 최대 <strong>120Hz</strong> · 1050 nit · 100% sRGB</td>
+<td>—</td>
+</tr>
+<tr>
+<td>광학</td>
+<td>광학 시스루 · <strong>5단계 전기변색 조광</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>센서</td>
+<td>월드 카메라 2 · 고해상도 카메라(프라이버시 LED) · 4마이크 어레이 · 공간 스피커</td>
+<td>—</td>
+</tr>
+<tr>
+<td>트래킹</td>
+<td><strong>6DoF 공간 앵커링 · 핸드 트래킹</strong> · 모션-투-포톤 <strong>3 ms</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>입력</td>
+<td>손, 음성</td>
+<td>터치패드</td>
+</tr>
+<tr>
+<td>연결</td>
+<td>USB-C로 퍽에 연결 (USB 3.1)</td>
+<td>Wi-Fi 6/6E · BT 5.3 · GNSS</td>
+</tr>
+<tr>
+<td>전원</td>
+<td>—</td>
+<td>4,455 mAh · <strong>능동 팬 냉각</strong></td>
+</tr>
+<tr>
+<td>IPD</td>
+<td>M 60–66 mm · L 66–72 mm</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>A 판정</h3>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>판정</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 플랫폼</td>
+<td>통과</td>
+<td>퍽이 Android XR · Google Play 앱 설치 가능 · 글래스 포트에 <strong>Full ADB support</strong></td>
+</tr>
+<tr>
+<td>A2 상시 연결</td>
+<td>통과</td>
+<td>Wi-Fi 6/6E</td>
+</tr>
+<tr>
+<td>A3 코드 표시</td>
+<td>통과</td>
+<td>1920×1200 화면</td>
+</tr>
+<tr>
+<td>A4 입력 1종</td>
+<td>통과</td>
+<td>손·음성·터치패드</td>
+</tr>
+<tr>
+<td>A5 표시 면</td>
+<td>통과</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>걸리는 것 하나 — form_factor</h3>
+<p>앞 탭에서 <strong>Meta 2와 HTC Vive를 "PC 테더링이라 A1 불가"로 뺐습니다.</strong> AURA도 선으로 묶여 있지만 <strong>다른 쪽 끝이 PC가 아니라 Android를 돌리는 퍽</strong>입니다. 즉 앞 탭에서 "PC까지 묶어 한 기기로 보는 <code>form_factor</code>를 새로 만들면 등록 가능"이라고 한 그 경우에 해당합니다.</p>
+<p><code>form_factor: glasses_with_puck</code> 같은 값을 새로 만들고, 등록 카드에 <strong>두 몸체의 무게·배터리·발열을 따로</strong> 적어야 합니다. 퍽에 능동 팬이 있다는 건 <code>power_profile</code>에 쓸 내용이 있다는 뜻입니다.</p>
+<p>Android XR 개발자 문서는 기기명을 전혀 언급하지 않고 폼팩터 태그(<code>XR headsets | Wired XR glasses</code>)만 둡니다 — AURA는 그 두 번째입니다.</p>
+<h2>3. Meta Ray-Ban — 웹 앱 경로로만, 제약이 큽니다</h2>
+<p>세 기기 중 가장 까다롭습니다. 결론부터 말하면 <strong>SymbAIR Runner를 네이티브로 올릴 수 없습니다.</strong></p>
+<h3>코드가 어디서 도는가 — 이게 핵심입니다</h3>
+<p>Meta Wearables Device Access Toolkit의 앱은 <strong>폰에서 돕니다.</strong> 공식 문서가 명시합니다.</p>
+<blockquote>
+<p>The glasses do not retain application state. Your app is the source of truth...</p>
+</blockquote>
+<p>폰 앱이 세션을 만들고 <strong>Bluetooth로</strong> UI를 안경에 보냅니다. 안경에 설치되는 건 툴킷 자체뿐입니다.</p>
+<p>딱 하나 안경에서 직접 도는 경로가 있습니다 — <strong>웹 앱</strong>입니다.</p>
+<blockquote>
+<p>run directly on Meta Ray-Ban Display glasses using standard HTML, CSS, and JavaScript... no native app and no separate SDK required.</p>
+</blockquote>
+<p>SymbAIR의 <strong>웹 기기(<code>browser_tab</code>)와 같은 성격</strong>입니다. 서버에 올리고 URL을 공유하면 Meta AI 앱의 개발자 모드에서 추가합니다.</p>
+<h3>A 판정</h3>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>판정</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 플랫폼</td>
+<td><strong>네이티브 불가 / 웹 앱만</strong></td>
+<td>위 인용</td>
+</tr>
+<tr>
+<td>A2 상시 연결</td>
+<td><strong>보장 안 됨</strong></td>
+<td>폰 경유 Bluetooth · 시스템이 통화·알림으로 세션을 끊음 · 비활동 시 디스플레이 sleep</td>
+</tr>
+<tr>
+<td>A3 코드 표시</td>
+<td>통과 (Display 모델만)</td>
+<td>600×600 화면</td>
+</tr>
+<tr>
+<td>A4 입력 1종</td>
+<td>통과</td>
+<td>카메라·마이크·IMU·터치패드·<strong>Neural Band</strong></td>
+</tr>
+<tr>
+<td>A5 표시 면</td>
+<td>모델별</td>
+<td>Display 모델만 화면 있음</td>
+</tr>
+</tbody>
+</table>
+<h3>C-1에 적을 값이 특이합니다</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>screen_px</code></td>
+<td><strong>600 × 600</strong> — 그보다 큰 이미지를 보내도 이득이 없다고 명시</td>
+</tr>
+<tr>
+<td>부분 갱신</td>
+<td><strong>불가</strong> — 항상 레이아웃 전체를 다시 보내야 함</td>
+</tr>
+<tr>
+<td>비디오</td>
+<td>MP4 URL · <strong>한 변 400px 이하, 총 7만 픽셀 이하</strong>, 짧은 클립만</td>
+</tr>
+<tr>
+<td>세션</td>
+<td>디스플레이 기능은 <strong>세션당 1개</strong></td>
+</tr>
+</tbody>
+</table>
+<p>화면을 바꿀 때마다 <strong>레이아웃 전체를 Bluetooth로 다시 보내야 합니다.</strong> 자막처럼 글자가 계속 갱신되는 앱에는 불리합니다 — SymbAIR의 Rokid 자막 예제를 그대로 옮기면 체감이 다를 겁니다.</p>
+<h3>E 의미 입력 — Neural Band가 들어옵니다</h3>
+<blockquote>
+<p>Users can control display integrations through the Meta Ray-Ban Display glasses touchpad and Meta Neural Band. The system translates these inputs into actions delivered to your app.</p>
+</blockquote>
+<p><strong>EMG 손목 밴드의 제스처가 이미 의미 입력으로 가공돼서 옵니다.</strong> 앞 탭 E의 <code>select</code>·<code>scroll</code>에 바로 매핑됩니다. 웹 앱은 Neural Band의 손목 모션과 기기 위치·위치정보까지 쓸 수 있고, 텍스트는 받아쓰기·손글씨·화상 키보드로 들어옵니다.</p>
+<p>원시 EMG 신호를 주는지는 <strong>문서에 없습니다.</strong> 연구용으로 쓰려면 이게 결정적인데, 가공된 제스처만 온다면 앞 탭 D(원시 스트림)에는 적을 줄이 없고 E(의미 입력)만 채워집니다.</p>
+<h3>행정적 제약</h3>
+<ul>
+<li><strong>지원 국가 제한</strong> — AI 글래스 지원 국가에서만 툴킷 전체 기능 사용 가능</li>
+<li><strong>퍼블리싱 미개방</strong> — 제출이 아직 열리지 않음</li>
+<li>지원 기기: Ray-Ban Meta Gen 1·2, Meta Ray-Ban Display, Oakley Meta HSTN, Oakley Meta Vanguard · 기능 가용성은 기기마다 다름</li>
+<li>처리 위치는 자유(로컬·클라우드·엣지)지만 <strong>페어링에 Meta AI 앱이 필수</strong></li>
+</ul>
+<h2>종합 — 어떤 순서로 올릴까</h2>
+<table>
+<thead>
+<tr>
+<th>순위</th>
+<th>기기</th>
+<th>작업량</th>
+<th>얻는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Pixel Watch 3</strong></td>
+<td>작음 — <code>form_factor: watch</code>만 추가</td>
+<td><strong>햅틱 출력 채널 신설</strong> · 생체신호 입력 · 이미 쓰고 있는 기기</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>XREAL AURA</strong></td>
+<td>중간 — <code>glasses_with_puck</code> 추가, 두 몸체 스펙 분리</td>
+<td>고해상도 시스루 + 6DoF + 핸드트래킹. Quest 3 외 두 번째 3D 기기</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Meta Ray-Ban</strong></td>
+<td>큼 — 웹 런타임 경로를 따로 설계</td>
+<td>가장 가벼운 폼팩터 · Neural Band 제스처. 단 상시 연결·전체 재전송 제약</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pixel Watch 3이 압도적으로 쉽고 효과가 큽니다.</strong> Wear OS라 Runner 포팅이 가장 표준적이고, 햅틱이라는 없던 출력이 생기며, 이미 연구실 논문 3편이 쓰고 있어 검증할 사례가 있습니다.</p>
+<p><strong>Meta Ray-Ban은 지금 단계에서는 권하지 않습니다.</strong> 앞 탭 A2(게이트웨이 상시 연결)를 구조적으로 만족하지 못합니다 — 시스템이 통화·알림으로 세션을 끊고, 화면은 가만히 두면 잠듭니다. SymbAIR가 "배포한 앱이 계속 돌면서 상태를 보고하는" 모델이라면 맞지 않습니다. 짧은 상호작용 하나짜리 앱이라면 웹 앱 경로로 시험해 볼 만합니다.</p>
+<h2>확인하지 못한 것</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>기기</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>화면·칩셋·센서 목록·배터리</td>
+<td>Pixel Watch 3</td>
+<td>Google 스토어가 JavaScript 앱이라 본문이 안 읽힘</td>
+</tr>
+<tr>
+<td>가속도계 샘플링 레이트</td>
+<td>Pixel Watch 3</td>
+<td>Health Services에 가속도계 DataType 자체가 없음</td>
+</tr>
+<tr>
+<td>원시 EMG 접근 가능 여부</td>
+<td>Meta Ray-Ban (Neural Band)</td>
+<td>공식 문서에 없음 — 연구용 가치가 여기서 갈림</td>
+</tr>
+<tr>
+<td>카메라 해상도·프레임레이트</td>
+<td>Meta Ray-Ban</td>
+<td>툴킷 문서에 수치 없음</td>
+</tr>
+<tr>
+<td>안경 단독 배터리 지속시간</td>
+<td>XREAL AURA</td>
+<td>퍽 배터리만 명시</td>
+</tr>
+</tbody>
+</table>
+<h2>출처</h2>
+<ul>
+<li><a href="https://www.xreal.com/aura/">XREAL AURA 공식</a> · <a href="https://developer.android.com/xr">Android XR 개발자</a></li>
+<li><a href="https://wearables.developer.meta.com/docs/develop/dat/display-overview/">Meta Display access overview</a> · <a href="https://developers.meta.com/wearables/faq/">Meta Wearables FAQ</a> · <a href="https://developers.meta.com/blog/introducing-meta-wearables-device-access-toolkit/">Device Access Toolkit 발표</a></li>
+<li><a href="https://developer.android.com/health-and-fitness/guides/health-services">Health Services 가이드</a> · <a href="https://developer.android.com/reference/androidx/health/services/client/data/DataType">DataType 레퍼런스</a> · <a href="https://developer.android.com/training/wearables/health-services/active">ExerciseClient 가이드</a></li>
+<li>UVR Lab 논문 원문 PDF 177편 (2024 GestureMark, 2025 멀티모달 센싱, 2026 Vibrotactile Feedback)</li>
+</ul></section>
 <footer>SymbAIR 디바이스 등록 스펙 · 2026-12-07</footer>
 </div>
 <script>document.getElementById('t').onclick=function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark');};</script>
@@ -1610,11 +2026,10 @@ details.judge .jb > p:last-child{margin-bottom:2px;color:var(--t2);font-size:13.
 <script>
 (function(){var ts=document.querySelectorAll('.tab');
 function go(id){ts.forEach(function(a){a.classList.toggle('on',a.dataset.t===id);});
-document.getElementById('t1').hidden=(id!=='t1');
-document.getElementById('t2').hidden=(id!=='t2');
+['t1','t2','t3'].forEach(function(x){var e=document.getElementById(x);if(e)e.hidden=(x!==id);});
 if(history.replaceState)history.replaceState(null,'','#'+id);window.scrollTo(0,0);}
 ts.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.t);});});
-if(location.hash==='#t2')go('t2');})();
+var h=location.hash.replace('#','');if(h==='t2'||h==='t3')go(h);})();
 </script>
 </body>
 </html>
